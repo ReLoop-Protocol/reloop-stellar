@@ -1,0 +1,12 @@
+[workspace]
+members = ["contracts/reloop"]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+panic = "abort"
+lto = true
+codegen-units = 1

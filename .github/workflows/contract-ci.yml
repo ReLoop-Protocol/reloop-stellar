@@ -1,0 +1,21 @@
+name: Soroban contract CI
+on:
+  push:
+    paths: ['contracts/**', 'Cargo.toml', 'Cargo.lock']
+  pull_request:
+    paths: ['contracts/**', 'Cargo.toml', 'Cargo.lock']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - name: Install Stellar CLI
+        run: cargo install --locked stellar-cli --version 30.1.0
+      - run: stellar contract build --package reloop-contract
