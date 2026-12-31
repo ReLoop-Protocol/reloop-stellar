@@ -1,9 +1,17 @@
 name: Soroban contract CI
 on:
   push:
-    paths: ['contracts/**', 'Cargo.toml', 'Cargo.lock']
+    paths:
+      - 'contracts/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/**'
   pull_request:
-    paths: ['contracts/**', 'Cargo.toml', 'Cargo.lock']
+    paths:
+      - 'contracts/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/**'
 jobs:
   test:
     runs-on: ubuntu-latest
