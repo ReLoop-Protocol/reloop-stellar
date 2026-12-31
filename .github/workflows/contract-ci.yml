@@ -27,7 +27,10 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes libdbus-1-dev pkg-config
+          sudo apt-get install --yes \
+            libdbus-1-dev \
+            libudev-dev \
+            pkg-config
 
       - name: Install Stellar CLI
         run: cargo install --locked stellar-cli --version 30.1.0
