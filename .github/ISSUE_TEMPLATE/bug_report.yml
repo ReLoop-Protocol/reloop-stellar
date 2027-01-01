@@ -1,0 +1,27 @@
+name: Bug report
+description: Report an unexpected behavior in the Soroban contract.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not report security vulnerabilities publicly. Follow [SECURITY.md](https://github.com/ReLoop-Protocol/reloop-stellar/blob/main/SECURITY.md)."
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: Include the contract method and error or event details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true

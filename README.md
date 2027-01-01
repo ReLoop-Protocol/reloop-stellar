@@ -13,7 +13,11 @@ ReLoop gives durable products a verifiable lifecycle record: product registratio
 - Unit tests for registration, transfer and repair history.
 - Stellar Testnet deployment script.
 
-The frontend currently lives in the ReLoop Floot project. Its sample product cards are clearly marked as illustrative. They are not live chain data. Contract IDs must be configured after deployment before transaction actions are enabled.
+The frontend is a standalone React, TypeScript and Vite application in [`ReLoop-Protocol/reloop-frontend`](https://github.com/ReLoop-Protocol/reloop-frontend). The deployed app is [frontend-reloop.vercel.app](https://frontend-reloop.vercel.app/). It reads the deployed Testnet contract and supports wallet-authorized registration, ownership transfers, repair records and warranty extensions through Varial.
+
+The deployed app and contract are for Stellar Testnet evaluation. They are not a Mainnet production service. Product reads and confirmed transactions use live public Testnet state.
+
+The contract source repository is licensed under [Apache-2.0](LICENSE). The separate frontend repository is also licensed under Apache-2.0.
 
 ## Design decisions and trust model
 
@@ -53,6 +57,13 @@ This starter pins `soroban-sdk` 30.1.0. The Soroban WASM target is `wasm32v1-non
 
 Do not commit secret keys or `.env` files. Testnet is public and has no real monetary value, but transactions are still public and irreversible.
 
+## Frontend
+
+- Repository: [reloop-frontend](https://github.com/ReLoop-Protocol/reloop-frontend)
+- Live Testnet app: [frontend-reloop.vercel.app](https://frontend-reloop.vercel.app/)
+- Stack: React, TypeScript, Vite, Stellar JavaScript SDK and Varial wallet SDK
+- Local setup and browser wallet requirements are documented in the frontend README.
+
 ## Contract interface
 
 - `initialize(admin)`
@@ -75,8 +86,18 @@ Do not commit secret keys or `.env` files. Testnet is public and has no real mon
 4. Review storage TTL extension and archival recovery strategy.
 5. Add pagination for repair history and define a data-retention strategy.
 6. Generate TypeScript bindings from the deployed contract spec.
-7. Connect Freighter using its current documented API and use Soroban RPC simulation before signing/submitting.
-8. Add a public issue tracker with good-first-issue tasks and a contribution guide.
+7. Review wallet signing, Soroban RPC simulation and Testnet flows across supported browsers.
+8. Keep the public issue tracker supplied with scoped contributor tasks and maintain the contribution guide.
+
+## Community
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Support](SUPPORT.md)
+- [Drips Wave submission brief](DRIPS_WAVE_SUBMISSION.md)
+- [Suggested Drips Wave issue drafts](DRIPS_WAVE_ISSUES.md)
+- ReLoop GitHub organization: [ReLoop-Protocol](https://github.com/ReLoop-Protocol)
 
 ## Contributing
 

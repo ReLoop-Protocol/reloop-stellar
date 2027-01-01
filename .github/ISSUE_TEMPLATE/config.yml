@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/ReLoop-Protocol/reloop-stellar/blob/main/SECURITY.md
+    about: Do not post suspected vulnerabilities in public issues.
+  - name: Frontend bugs and feature requests
+    url: https://github.com/ReLoop-Protocol/reloop-frontend/issues
+    about: Use the frontend repository issue tracker for app-specific work.

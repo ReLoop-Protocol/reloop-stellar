@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a focused improvement to the ReLoop Soroban contract.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and motivation
+      description: What user or maintainer need does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe contract behavior, authorization, storage, and events affected.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable conditions that complete this issue.
+    validations:
+      required: true
